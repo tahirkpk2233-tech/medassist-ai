@@ -4,16 +4,19 @@ An end-to-end AI engineering project that predicts medical insurance costs
 and exposes the model to AI agents through the Model Context Protocol (MCP).
 
 ## Features
-- ML model: Linear Regression pipeline (~0.80 adjusted R²) with feature engineering and feature selection (train.py)
+- ML model: Linear Regression pipeline with one-hot encoding, test R² 0.78, adjusted R² 0.77 (train.py)
 - REST API with FastAPI (main.py, app.py)
 - RAG pipeline with a Chroma vector store (rag.py)
-- MCP server exposing the model as a tool, predict_insurance_cost (server.py)
+- MCP server with two tools: predict_insurance_cost and search_insurance_policy (server.py)
+- LangGraph agent that uses both capabilities (medassist.ipynb)
 
 ## Tech Stack
 Python, scikit-learn, Pandas, FastAPI, ChromaDB, LangChain, MCP
 
 ## Run
     pip install -r requirements.txt
+    Create a .env file containing GROQ_API_KEY=your_key
+    python rag.py      (run once to build the index)
     python server.py
 
 ## Example
